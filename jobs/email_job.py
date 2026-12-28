@@ -20,7 +20,7 @@ async def check_email_job(context: CallbackContext) -> None:
     :param context: CallbackContext
     :return: None
     '''
-    mail_catalogs = ['INBOX', 'INBOX/check_minzdrav']
+    mail_catalogs = ['INBOX/check_minzdrav', 'INBOX/bitrix_user_authorize']
     mail = imaplib.IMAP4_SSL(IMAP_SERVER)
     mail.login(LOGIN, PASSWORD)
 
