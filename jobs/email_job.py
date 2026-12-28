@@ -12,15 +12,14 @@ IMAP_SERVER = os.getenv('IMAP_SERVER')
 LOGIN = os.getenv('LOGIN_MAIL')
 PASSWORD = os.getenv('PASSWORD_MAIL')
 
-
-async def check_email_job(context: CallbackContext) -> None:
+async def check_email_job(context: CallbackContext, mail_catalogs: tuple = ('INBOX/check_minzdrav',)) -> None:
     '''
     Проверяет электронный почтовый ящик по указанному адресу и отправляет в групповой чат
     непрочитанные сообщения из него.
+    :param mail_catalogs: tuple
     :param context: CallbackContext
     :return: None
     '''
-    mail_catalogs = ['INBOX/check_minzdrav', 'INBOX/bitrix_user_authorize', 'INBOX/bitrix_integrity_check']
     mail = imaplib.IMAP4_SSL(IMAP_SERVER)
     mail.login(LOGIN, PASSWORD)
 
@@ -53,3 +52,6 @@ async def check_email_job(context: CallbackContext) -> None:
                     await context.bot.send_message(chat_id=CHAT_ID, text=message_text)
 
     mail.logout()
+
+async def check_bitrix_email_job(context: CallbackContext):
+    await check_email_job(context, mail_catalogs=('INBOX/bitrix_user_authorize', 'INBOX/bitrix_integrity_check'))

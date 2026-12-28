@@ -7,6 +7,7 @@ from telegram.ext import Application, CallbackContext, CommandHandler
 from dotenv import load_dotenv
 
 from jobs.email_job import check_email_job
+from jobs.email_job import check_bitrix_email_job
 from jobs.birthdays_job import SUBSCRIBE_HANDLER, UNSUBSCRIBE_HANDLER, check_birthdays
 from jobs.parser_job import check_sites, send_notifications_for_sites_checking, check_free_vps, CHAT_ID
 from jobs.DS_check_expiry_date import check_expiry_date_of_ds
@@ -44,7 +45,7 @@ async def post_init(application: Application) -> None:
     time_to_check_email = datetime.time(hour=0, minute=1, second=20)
     time_to_check_birthdays = datetime.time(hour=2, minute=0, second=0)
 
-    # application.job_queue.run_repeating(check_email_job, interval=3600, first=0)
+    application.job_queue.run_repeating(check_bitrix_email_job, interval=3600, first=0)
     application.job_queue.run_daily(check_email_job, time_to_check_email)
     # application.job_queue.run_daily(check_expiry_date_of_ds, time_to_check_ds_expiry_date)
     application.job_queue.run_daily(notify_about_work_status, time_to_send_notification)
